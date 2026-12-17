@@ -1,0 +1,33 @@
+// src/main.cpp - Entry point for the database engine
+
+#include <iostream>
+#include <vector>
+#include "include/columnar_storage.h"
+#include "include/vectorized_scanner.h"
+#include "include/dictionary_compressor.h"
+
+int main() {
+	// Example usage of the database engine
+	ColumnarStorage storage;
+	storage.initialize();
+	
+	// Simulate some operations
+	std::vector<int> data = {1, 2, 3, 4, 5};
+	storage.storeData(data);
+	
+	// Scan and print the stored data
+	VectorizedScanner scanner(storage);
+	scanner.scan();
+	
+	// Compress and decompress some data
+	DictionaryCompressor compressor;
+	std::vector<int> compressedData = compressor.compress(data);
+	std::vector<int> decompressedData = compressor.decompress(compressedData);
+	
+	// Print the decompressed data
+	for (const auto& value : decompressedData) {
+		std::cout << value << std::endl;
+	}
+	
+	return 0;
+}

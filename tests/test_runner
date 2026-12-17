@@ -1,0 +1,6 @@
+// This is a simple test runner script that compiles and runs tests
+
+all:
+	make test_columnar_storage
+	make test_vectorized_scanner
+	make test_dictionary_compressor
